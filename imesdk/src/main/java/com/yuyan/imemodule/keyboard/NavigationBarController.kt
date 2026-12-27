@@ -24,6 +24,7 @@ class NavigationBarController(
 ) {
     private val appPrefs = AppPrefs.getInstance()
     private var bottomHolder: LinearLayout? = null
+    private var receivedInsets = false
 
     init {
         applyWindowEdgeToEdge()
@@ -55,16 +56,15 @@ class NavigationBarController(
 
     fun refresh() {
         applyBottomHolderHeight()
-        ViewCompat.getRootWindowInsets(inputView)?.let(::updateFromInsets)
-        if (EnvironmentSingleton.instance.systemNavbarWindowsBottom <= 0) {
+        val insets = ViewCompat.getRootWindowInsets(inputView)
+        if (insets != null) {
+            updateFromInsets(insets)
+        } else if (!receivedInsets) {
             setNavbarBottom(navbarBottomFromWindowMetrics())
         }
         ViewCompat.requestApplyInsets(inputView)
         inputView.post {
             ViewCompat.getRootWindowInsets(inputView)?.let(::updateFromInsets)
-            if (EnvironmentSingleton.instance.systemNavbarWindowsBottom <= 0) {
-                setNavbarBottom(navbarBottomFromWindowMetrics())
-            }
         }
     }
 
@@ -75,52 +75,34 @@ class NavigationBarController(
     private fun applyWindowEdgeToEdge() {
         val win = service.window.window ?: return
         WindowCompat.setDecorFitsSystemWindows(win, false)
-        // Android 15+ 由系统接管导航栏背景（targetSdk 35+ 时该调用被忽略），低版本必须显式设为透明才能沉浸
         @Suppress("DEPRECATION")
         win.navigationBarColor = Color.TRANSPARENT
-        // 三键导航下取消系统在透明导航栏上加的半透明蒙层
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) win.isNavigationBarContrastEnforced = false
     }
 
     private fun updateFromInsets(insets: WindowInsetsCompat?) {
         insets ?: return
-        val fromInsets = maxOf(
-            insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom,
-            insets.getInsets(WindowInsetsCompat.Type.tappableElement()).bottom,
-            insets.getInsetsIgnoringVisibility(WindowInsetsCompat.Type.navigationBars()).bottom
-        )
-        // 窗口首次显示或部分 ROM 可能收不到导航栏 insets，此时从 WindowMetrics 兜底
-        setNavbarBottom(if (fromInsets > 0) fromInsets else navbarBottomFromWindowMetrics())
+        receivedInsets = true
+        val fromInsets = if (insets.isVisible(WindowInsetsCompat.Type.navigationBars())) {
+            maxOf(insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom, insets.getInsets(WindowInsetsCompat.Type.tappableElement()).bottom)
+        } else 0
+        setNavbarBottom(fromInsets)
     }
 
     private fun navbarBottomFromWindowMetrics(): Int {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return 0
         val wm = inputView.context.getSystemService(Context.WINDOW_SERVICE) as? WindowManager ?: return 0
         val insets = wm.currentWindowMetrics.windowInsets
+        if (!insets.isVisible(WindowInsets.Type.navigationBars())) return 0
         val types = WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout()
-        return maxOf(
-            insets.getInsets(types).bottom,
-            insets.getInsetsIgnoringVisibility(types).bottom
-        )
+        return insets.getInsets(types).bottom
     }
 
     private fun setNavbarBottom(bottom: Int) {
-        val resolved = bottom.takeIf { it > 0 } ?: navBarHeightFromResources()
+        val resolved = bottom.coerceAtLeast(0)
         if (resolved == EnvironmentSingleton.instance.systemNavbarWindowsBottom) return
         EnvironmentSingleton.instance.systemNavbarWindowsBottom = resolved
         applyBottomHolderHeight()
-    }
-
-    @Suppress("DEPRECATION")
-    private fun navBarHeightFromResources(): Int {
-        val res = inputView.resources
-        val showId = res.getIdentifier("config_showNavigationBar", "bool", "android")
-        if (showId == 0 || !res.getBoolean(showId)) return 0
-        val id = res.getIdentifier(
-            if (EnvironmentSingleton.instance.isLandscape) "navigation_bar_height_landscape" else "navigation_bar_height",
-            "dimen", "android"
-        )
-        return if (id > 0) res.getDimensionPixelSize(id) else 0
     }
 
     private fun applyBottomHolderHeight() {
