@@ -62,7 +62,7 @@ class InputSettingsFragment : SettingsPageFragment() {
         val ctx = requireContext()
 
         val chinesePreview = ChineseInputPreviewView(ctx)
-        page.sectionTitle(R.string.chinese_input_setting)
+        page.sectionTitle(R.string.section_chinese)
         page.previewCard(chinesePreview) {
             listOf(
                 switchRow(
@@ -124,7 +124,7 @@ class InputSettingsFragment : SettingsPageFragment() {
         }
 
         val englishPreview = EnglishInputPreviewView(ctx)
-        page.sectionTitle(R.string.EnglishInput)
+        page.sectionTitle(R.string.section_english)
         page.previewCard(englishPreview) {
             listOf(
                 switchRow(R.string.search_english_cell, abcSearchEnglishCell),
@@ -141,7 +141,7 @@ class InputSettingsFragment : SettingsPageFragment() {
         }
 
         val emojiPreview = EmojiInputPreviewView(ctx)
-        page.sectionTitle(R.string.emoji_setting)
+        page.sectionTitle(R.string.section_emoji)
         page.previewCard(emojiPreview) {
             listOf(switchRow(R.string.emoji_input, emojiInput))
         }
@@ -150,7 +150,7 @@ class InputSettingsFragment : SettingsPageFragment() {
         }
 
         val symbolPreview = SymbolPairPreviewView(ctx)
-        page.sectionTitle(R.string.symbol_setting)
+        page.sectionTitle(R.string.section_symbol)
         page.previewCard(symbolPreview) {
             listOf(switchRow(R.string.symbol_pair_input, symbolPairInput))
         }

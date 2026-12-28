@@ -71,7 +71,7 @@ class AppPrefs(private val sharedPreferences: SharedPreferences) {
 
     inner class Input : ManagedPreferenceCategory(R.string.setting_ime_input, sharedPreferences) {
 
-        val titleChinese = category(R.string.chinese_input_setting)
+        val titleChinese = category(R.string.section_chinese)
 
         val chineseFanTi = switch(
             R.string.setting_jian_fan, "chinese_jian_fan_enable", false
@@ -111,7 +111,7 @@ class AppPrefs(private val sharedPreferences: SharedPreferences) {
 
         val cnEnInput = switch(R.string.cn_en_input, "cn_en_input_enable", true)
 
-        val titleEnglish = category(R.string.EnglishInput)
+        val titleEnglish = category(R.string.section_english)
 
         //输出英文单词:英文补全
         val abcSearchEnglishCell = switch(
@@ -124,12 +124,12 @@ class AppPrefs(private val sharedPreferences: SharedPreferences) {
             abcSearchEnglishCell.getValue()
         }
 
-        val titleEmoji = category(R.string.emoji_setting)
+        val titleEmoji = category(R.string.section_emoji)
         val emojiInput = switch(
             R.string.emoji_input, "emoji_input_enable", true
         )
 
-        val titleSymbol = category(R.string.symbol_setting)
+        val titleSymbol = category(R.string.section_symbol)
         val symbolPairInput = switch(
             R.string.symbol_pair_input, "symbol_pair_input_enable", true
         )

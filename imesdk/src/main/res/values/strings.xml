@@ -29,7 +29,7 @@
     <string name="keyboard_font_size">键盘字体大小</string>
     <string name="change_keyboard">切换键盘</string>
     <string name="chinese_input_setting">中文输入</string>
-    <string name="search_english_cell">英文单词补全</string>
+    <string name="search_english_cell">拼写模式（单词自动补全）</string>
     <string name="setting_jian_fan">繁体输入</string>
     <string name="chinese_association">中文联想</string>
     <string name="chinese_association_date">中文联想显示时间</string>
@@ -291,7 +291,11 @@
     <string name="section_input_assist">输入辅助</string>
     <string name="section_layout">键盘布局</string>
     <string name="section_external_keyboard">外接键盘</string>
-    <string name="section_double_pinyin">双拼输入</string>
+    <string name="section_chinese">中文</string>
+    <string name="section_english">英文</string>
+    <string name="section_emoji">表情</string>
+    <string name="section_symbol">符号</string>
+    <string name="section_double_pinyin">双拼</string>
     <string name="section_handwriting">手写输入</string>
     <string name="section_privacy">隐私</string>
     <string name="section_backup">数据备份</string>
@@ -330,7 +334,7 @@
     <string name="preview_double_key_hint">双拼按键 %1$s</string>
     <string name="preview_direct_mode">直输模式</string>
     <string name="preview_complete_tag">补全</string>
-    <string name="preview_english_direct">英文单词补全已关闭：按键直接上屏</string>
+    <string name="preview_english_direct">拼写模式已关闭：按键直接上屏</string>
     <string name="preview_english_typing">输入 %1$s</string>
     <string name="preview_english_choosing">选择候选「%1$s」</string>
     <string name="preview_english_space_on">选择候选后自动追加空格</string>
