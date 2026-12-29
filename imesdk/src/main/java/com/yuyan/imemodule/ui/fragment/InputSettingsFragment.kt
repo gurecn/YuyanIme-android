@@ -21,6 +21,7 @@ import com.yuyan.imemodule.view.preference.ManagedPreference
 class InputSettingsFragment : SettingsPageFragment() {
 
     private val chineseFanTi = AppPrefs.getInstance().input.chineseFanTi
+    private val chineseExtendedCharset = AppPrefs.getInstance().input.chineseExtendedCharset
     private val chinesePrediction = AppPrefs.getInstance().input.chinesePrediction
     private val chinesePredictionDate = AppPrefs.getInstance().input.chinesePredictionDate
     private val cnEnInput = AppPrefs.getInstance().input.cnEnInput
@@ -42,6 +43,7 @@ class InputSettingsFragment : SettingsPageFragment() {
     override fun onStart() {
         super.onStart()
         chineseFanTi.registerOnChangeListener(switchKeyListener)
+        chineseExtendedCharset.registerOnChangeListener(switchKeyListener)
         cnEnInput.registerOnChangeListener(switchKeyListener)
         emojiInput.registerOnChangeListener(switchKeyListener)
         doublePYSchemaMode.registerOnChangeListener(schemaModeListener)
@@ -50,6 +52,7 @@ class InputSettingsFragment : SettingsPageFragment() {
     override fun onStop() {
         super.onStop()
         chineseFanTi.unregisterOnChangeListener(switchKeyListener)
+        chineseExtendedCharset.unregisterOnChangeListener(switchKeyListener)
         cnEnInput.unregisterOnChangeListener(switchKeyListener)
         emojiInput.unregisterOnChangeListener(switchKeyListener)
         doublePYSchemaMode.unregisterOnChangeListener(schemaModeListener)
@@ -70,6 +73,11 @@ class InputSettingsFragment : SettingsPageFragment() {
                     chineseFanTi,
                     onAfterChange = { chinesePreview.showScenario(ChineseInputPreviewView.Scenario.SHIJIAN) },
                     onReset = { chinesePreview.showScenario(ChineseInputPreviewView.Scenario.SHIJIAN) }
+                ),
+                switchRow(
+                    R.string.chinese_extended_charset,
+                    chineseExtendedCharset,
+                    summary = R.string.chinese_extended_charset_tips
                 ),
                 switchRow(
                     R.string.chinese_association,

@@ -77,6 +77,8 @@ object InputDispatcher {
     fun nativeUpdateImeOption() {
         val chineseFanTi = AppPrefs.getInstance().input.chineseFanTi.getValue()
         RimeEngine.setImeOption("traditionalization", chineseFanTi)
+        val chineseExtendedCharset = AppPrefs.getInstance().input.chineseExtendedCharset.getValue()
+        RimeEngine.setImeOption("extended_charset", chineseExtendedCharset)
         val emojiInput = AppPrefs.getInstance().input.emojiInput.getValue()
         RimeEngine.setImeOption("emoji", emojiInput)
         val cnEnInput = AppPrefs.getInstance().input.cnEnInput.getValue()

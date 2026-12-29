@@ -77,6 +77,13 @@ class AppPrefs(private val sharedPreferences: SharedPreferences) {
             R.string.setting_jian_fan, "chinese_jian_fan_enable", false
         )
 
+        val chineseExtendedCharset = switch(
+            R.string.chinese_extended_charset,
+            "chinese_extended_charset_enable",
+            false,
+            R.string.chinese_extended_charset_tips
+        )
+
         val doublePYSchemaMode =
             list(
                 R.string.double_pinyin_schema_mode,
